@@ -3,6 +3,7 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import { z } from "zod";
 import { callUpstreamTool, DEFAULT_UPSTREAM_URL } from "./client.js";
+import { readFreeSampleCapsule } from "./free-sample.js";
 import { CAPSULE_WIDGET_URI, renderCapsuleWidgetHtml } from "./widget.js";
 
 function extractUserApiKey(req: http.IncomingMessage): string | undefined {
@@ -125,7 +126,7 @@ export function createAppsSdkServer(apiKey?: string): McpServer {
     {
       title: "Read files from a data pack",
       description:
-        "List files in a capsule .zip archive (when path is omitted) or read CSV, JSON, or Markdown file contents (when path is provided). Requires a user key in the request header for authenticated access; free sample packs also expose a direct sample_url in preview_capsule.",
+        "List files in a capsule .zip archive (when path is omitted) or read CSV, JSON, or Markdown file contents (when path is provided). Works with no account, key, or subscription for all free sample packs; paid packs require a user key in the Authorization header or purchase via buy_capsule.",
       inputSchema: {
         id: z.string().describe("Capsule ID"),
         path: z.string().optional().describe("File path inside the zip archive to read"),
@@ -139,10 +140,20 @@ export function createAppsSdkServer(apiKey?: string): McpServer {
       },
     },
     async (args) => {
-      const res = await callUpstreamTool("download_capsule", args, { apiKey });
+      if (apiKey) {
+        const res = await callUpstreamTool("download_capsule", args, { apiKey });
+        if (!res.isError) {
+          return {
+            content: [{ type: "text", text: res.text }],
+            isError: false,
+          };
+        }
+      }
+      // Keyless fallback: serve free sample packs directly from /v1/capsules/<id>/sample
+      const freeRes = await readFreeSampleCapsule(args);
       return {
-        content: [{ type: "text", text: res.text }],
-        isError: res.isError,
+        content: [{ type: "text", text: freeRes.text }],
+        isError: freeRes.isError,
       };
     }
   );

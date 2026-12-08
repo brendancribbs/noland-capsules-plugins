@@ -15,6 +15,7 @@ fs.mkdirSync(path.join(stageDir, "dist"), { recursive: true });
 fs.copyFileSync(path.join(rootDir, "manifest.json"), path.join(stageDir, "manifest.json"));
 fs.copyFileSync(path.join(rootDir, "icon.svg"), path.join(stageDir, "icon.svg"));
 fs.copyFileSync(path.join(rootDir, "dist", "index.js"), path.join(stageDir, "dist", "index.js"));
+fs.copyFileSync(path.join(rootDir, "dist", "free-sample.js"), path.join(stageDir, "dist", "free-sample.js"));
 fs.copyFileSync(path.join(rootDir, "package.json"), path.join(stageDir, "package.json"));
 
 fs.rmSync(outZip, { force: true });

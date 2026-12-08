@@ -2,10 +2,7 @@
   "mcpServers": {
     "noland-context-capsules": {
       "type": "http",
-      "url": "https://capsules.nolandsoftwarellc.com/mcp",
-      "headers": {
-        "Authorization": "Bearer ${NOLAND_CAPSULES_API_KEY}"
-      }
+      "url": "https://capsules.nolandsoftwarellc.com/mcp"
     }
   }
 }

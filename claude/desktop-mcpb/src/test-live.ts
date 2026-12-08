@@ -6,19 +6,19 @@ import { fileURLToPath } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const entryPoint = path.join(__dirname, "index.js");
 
-async function main(): Promise<void> {
-  const ownerKey = process.env.NOLAND_CAPSULES_OWNER_KEY;
-  if (!ownerKey) {
-    console.error("FAIL: NOLAND_CAPSULES_OWNER_KEY environment variable is required.");
-    process.exit(1);
+async function runBridgeSession(label: string, apiKey?: string): Promise<void> {
+  const env: NodeJS.ProcessEnv = {
+    ...process.env,
+    NOLAND_CAPSULES_URL: "https://capsules.nolandsoftwarellc.com/mcp",
+  };
+  if (apiKey) {
+    env.NOLAND_CAPSULES_API_KEY = apiKey;
+  } else {
+    delete env.NOLAND_CAPSULES_API_KEY;
   }
 
   const child = spawn(process.execPath, [entryPoint], {
-    env: {
-      ...process.env,
-      NOLAND_CAPSULES_API_KEY: ownerKey,
-      NOLAND_CAPSULES_URL: "https://capsules.nolandsoftwarellc.com/mcp",
-    },
+    env,
     stdio: ["pipe", "pipe", "inherit"],
   });
 
@@ -54,7 +54,13 @@ async function main(): Promise<void> {
       clientInfo: { name: "mcpb-live-test", version: "1.0.0" },
     });
     if (!init.result?.serverInfo) throw new Error("initialize failed");
-    console.log("PASS: stdio bridge initialize");
+
+    const toolsList = await rpc("tools/list", {});
+    const toolNames = (toolsList.result?.tools ?? []).map((t: { name: string }) => t.name);
+    if (!toolNames.includes("download_capsule")) {
+      throw new Error(`download_capsule missing from tools/list in ${label} mode`);
+    }
+    console.log(`PASS [${label}]: initialize + tools/list (${toolNames.length} tools including download_capsule)`);
 
     const search = await rpc("tools/call", {
       name: "search_capsules",
@@ -64,7 +70,7 @@ async function main(): Promise<void> {
     if (!searchText.includes("live-llm-cloud-gpu-pricing-matrix")) {
       throw new Error("search_capsules missing expected pack");
     }
-    console.log("PASS: stdio bridge search_capsules");
+    console.log(`PASS [${label}]: search_capsules`);
 
     const preview = await rpc("tools/call", {
       name: "preview_capsule",
@@ -74,7 +80,7 @@ async function main(): Promise<void> {
     if (!previewText.includes("Noland-Commercial-Use-1.0")) {
       throw new Error("preview_capsule missing license");
     }
-    console.log("PASS: stdio bridge preview_capsule");
+    console.log(`PASS [${label}]: preview_capsule`);
 
     const dlList = await rpc("tools/call", {
       name: "download_capsule",
@@ -85,7 +91,7 @@ async function main(): Promise<void> {
     };
     const gpuCsv = dlListData.files?.find((f) => f.path.endsWith("data/gpu_prices.csv"));
     if (!gpuCsv) throw new Error("download_capsule missing gpu_prices.csv");
-    console.log(`PASS: stdio bridge download_capsule (listed ${dlListData.files?.length ?? 0} files)`);
+    console.log(`PASS [${label}]: download_capsule listed ${dlListData.files?.length ?? 0} files`);
 
     const dlFile = await rpc("tools/call", {
       name: "download_capsule",
@@ -99,10 +105,21 @@ async function main(): Promise<void> {
     if (!dlFileText.includes("price_usd_per_hour")) {
       throw new Error("download_capsule file read missing CSV columns");
     }
-    console.log("PASS: stdio bridge download_capsule (read data/gpu_prices.csv)");
+    console.log(`PASS [${label}]: download_capsule read data/gpu_prices.csv`);
   } finally {
     child.stdin.end();
     child.kill();
+  }
+}
+
+async function main(): Promise<void> {
+  // 1. Keyless mode: zero API key, zero purchase, zero subscription
+  await runBridgeSession("keyless-free-sample");
+
+  // 2. Authenticated mode (owner key from env, never logged)
+  const ownerKey = process.env.NOLAND_CAPSULES_OWNER_KEY;
+  if (ownerKey) {
+    await runBridgeSession("authenticated", ownerKey);
   }
 }
 
