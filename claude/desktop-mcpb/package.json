@@ -1,0 +1,18 @@
+{
+  "name": "noland-context-capsules-mcpb",
+  "version": "1.0.0",
+  "description": "Claude Desktop Extension (.mcpb) for Noland Context Capsules — verified reference data packs for AI agents.",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "pack:mcpb": "npm run build && node scripts/pack-mcpb.mjs",
+    "test:live": "node dist/test-live.js"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.3"
+  },
+  "license": "MIT",
+  "author": "Noland Software LLC"
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "noland-software-plugins",
+  "description": "Official plugins from Noland Software LLC for verified reference data packs.",
+  "owner": {
+    "name": "Noland Software LLC",
+    "url": "https://capsules.nolandsoftwarellc.com"
+  },
+  "plugins": [
+    {
+      "name": "noland-context-capsules",
+      "description": "Verified reference data packs (.zip of CSV, JSON, and Markdown files) for AI agents — pricing tables, specs, lists, regulations, and benchmarks.",
+      "source": "./"
+    }
+  ]
+}

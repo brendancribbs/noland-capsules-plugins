@@ -1,0 +1,23 @@
+{
+  "name": "noland-context-capsules-chatgpt-app",
+  "version": "1.0.0",
+  "description": "ChatGPT app for Noland Context Capsules — verified reference data packs for AI agents.",
+  "type": "module",
+  "main": "dist/server.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "test:live": "node dist/test-live.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.3"
+  },
+  "license": "MIT",
+  "author": "Noland Software LLC",
+  "homepage": "https://capsules.nolandsoftwarellc.com"
+}

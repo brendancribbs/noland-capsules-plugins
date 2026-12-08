@@ -1,0 +1,59 @@
+{
+  "manifest_version": "0.3",
+  "name": "noland-context-capsules",
+  "display_name": "Noland Context Capsules",
+  "version": "1.0.0",
+  "description": "Search, preview, and read verified reference data packs (.zip of CSV, JSON, and Markdown files) from Noland Context Capsules.",
+  "long_description": "Noland Context Capsules is a digital store selling verified reference data packs for AI agents. Each capsule is a downloadable .zip of CSV, JSON, and Markdown files (pricing tables, specs, lists, regulations, benchmarks, and similar), source-verified and refreshed on a schedule. Works keyless for catalog search, previews, and free samples, or add your own Noland Context Capsules key in extension settings to read pack files directly and use prepaid credits. Data license: Noland-Commercial-Use-1.0 (redistribution not allowed).",
+  "author": {
+    "name": "Noland Software LLC",
+    "url": "https://capsules.nolandsoftwarellc.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/brendancribbs/noland-capsules-mcp"
+  },
+  "homepage": "https://capsules.nolandsoftwarellc.com",
+  "documentation": "https://capsules.nolandsoftwarellc.com/guide",
+  "support": "https://github.com/brendancribbs/noland-context-capsules-skill/discussions",
+  "icon": "icon.svg",
+  "license": "MIT",
+  "keywords": [
+    "reference-data",
+    "datasets",
+    "pricing",
+    "benchmarks",
+    "compliance",
+    "fixtures"
+  ],
+  "server": {
+    "type": "node",
+    "entry_point": "dist/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/dist/index.js"
+      ],
+      "env": {
+        "NOLAND_CAPSULES_URL": "https://capsules.nolandsoftwarellc.com/mcp",
+        "NOLAND_CAPSULES_API_KEY": "${user_config.api_key}"
+      }
+    }
+  },
+  "user_config": {
+    "api_key": {
+      "type": "string",
+      "title": "Noland Context Capsules Key (Optional)",
+      "description": "Optional personal key from capsules.nolandsoftwarellc.com/credits or /all-access. Leave blank to search, preview, and use free sample packs without an account.",
+      "sensitive": true,
+      "required": false
+    }
+  },
+  "compatibility": {
+    "claude_desktop": ">=0.10.0",
+    "platforms": ["darwin", "win32", "linux"],
+    "runtimes": {
+      "node": ">=18.0.0"
+    }
+  }
+}
