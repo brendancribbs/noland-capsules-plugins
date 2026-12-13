@@ -1,62 +1,76 @@
 # ChatGPT App Directory Listing — Noland Context Capsules
 
 > Official OpenAI documentation referenced:
-> - OpenAI Apps SDK & App Directory submission docs: `https://developers.openai.com/apps-sdk` (and Apps SDK deployment / submission guidelines)
+> - OpenAI Apps SDK & App Directory submission portal: `https://platform.openai.com/apps-manage` and `https://developers.openai.com/apps-sdk`
 > - Domain verification challenge: `GET /.well-known/openai-apps-challenge` (`text/plain`)
+> - **Guideline 5.1 Compliance:** Connects to the dedicated read-only, commerce-free endpoint `https://capsules.nolandsoftwarellc.com/mcp/readonly` (search, manifest/schema preview, and free sample archives only—no checkout, payment links, or upsell text).
 
 ---
 
-## Directory Metadata
+## Connection & Directory Metadata
 
-- **Package Name** *(max 64 chars, ASCII alphanumeric/hyphen/underscore)*: `noland-context-capsules`
+- **MCP Server URL:** `https://capsules.nolandsoftwarellc.com/mcp/readonly` *(Stateless Streamable HTTP, no authentication required)*
+- **Authentication:** None (public read-only reference catalog & free sample packs)
+- **Package Name** *(max 64 chars)*: `noland-context-capsules`
 - **Display Name** *(max 30 chars)*: `Noland Context Capsules` *(23 chars)*
 - **Short Description / Subtitle** *(max 30 chars)*: `Verified data packs for AI` *(26 chars)*
 - **Developer Name** *(max 80 chars)*: `Noland Software LLC`
-- **Version**: `1.0.0`
-- **Website**: `https://capsules.nolandsoftwarellc.com`
-- **Support Contact**: `https://capsules.nolandsoftwarellc.com/request` (and GitHub Discussions: `https://github.com/brendancribbs/noland-context-capsules-skill/discussions`)
-- **Privacy Policy URL**: `https://capsules.nolandsoftwarellc.com/privacy` *(verified live, HTTP 200)*
-- **Terms of Service URL**: `https://capsules.nolandsoftwarellc.com/terms` *(verified live, HTTP 200)*
-- **Refund Policy URL**: `https://capsules.nolandsoftwarellc.com/refunds` *(verified live, HTTP 200)*
-- **Capsule Data License**: `Noland-Commercial-Use-1.0` (redistribution of capsule data is not allowed)
+- **Category:** Developer Tools / Productivity / Reference
+- **Website:** `https://capsules.nolandsoftwarellc.com`
+- **Support Contact:** `support@nolandsoftwarellc.com` / `https://capsules.nolandsoftwarellc.com/request`
+- **Privacy Policy URL:** `https://capsules.nolandsoftwarellc.com/privacy` *(verified live, HTTP 200)*
+- **Terms of Service URL:** `https://capsules.nolandsoftwarellc.com/terms` *(verified live, HTTP 200)*
 
 ---
 
-## Long Description *(max 4,000 chars)*
+## Long Description *(Guideline 5.1 safe — zero checkout/upsell wording)*
 
-Noland Context Capsules is a digital store selling verified reference data packs for AI agents. Each capsule is a downloadable .zip of CSV, JSON, and Markdown files—covering pricing tables, technical specs, structured lists, regulations, benchmarks, and test fixtures—source-verified against primary documentation and refreshed on a schedule.
+Noland Context Capsules provides dated, source-checked reference datasets packaged as checksummed `.zip` archives of CSV, JSON, and Markdown files—covering published AI model and cloud GPU rates, technical specifications, browser compatibility baselines, compliance schedules, and structured test fixtures.
 
 Use this app inside ChatGPT to:
-- **Search the catalog** of 60+ structured reference data packs (including free sample packs such as the LLM and GPU Published Price Reference).
-- **Preview manifests before downloading**—inspect exact row verification counts (`VERIFIED`, `PARTIAL`, `UNVERIFIED`), source provenance, SHA-256 checksums, `verified_at` dates, and `valid_until` freshness windows.
-- **Inspect pack files** directly (CSV, JSON, and Markdown) when using your own Noland Context Capsules key, or download free sample packs without paying.
-- **Start one-time purchases** for paid packs via Stripe Checkout (a human always completes payment; no subscription required).
-- **Request missing reference packs** when the catalog does not yet cover a topic you need.
+- **Search the catalog** of 60+ structured reference datasets by keyword, tag, or free-sample filter.
+- **Inspect manifests and schemas**—review `verified_at` dates, `valid_until` freshness windows, primary-source provenance, file schemas, SHA-256 checksums, and sample rows.
+- **Fetch free sample archives** directly via verified `sample_url` links with SHA-256 checksums (including the LLM and GPU Published Price Reference, Browser Support Decisions, and Anthropic API Migration Traps free packs).
 
-Every capsule is licensed under **Noland-Commercial-Use-1.0** (internal and commercial use in your workflows and agents is permitted; redistribution of the underlying data is not allowed). Capsules are dated reference data compiled from public sources and are not legal, tax, or compliance advice.
+All datasets are dated reference data compiled from public sources and are not legal, tax, or compliance advice.
 
 ---
 
-## Starter Prompts *(up to 3, single line, max 128 chars each)*
+## Starter Prompts *(3 prompts, single line, max 128 chars each)*
 
-1. `Search Noland Context Capsules for the free LLM and cloud GPU pricing pack and preview its freshness dates.` *(107 chars)*
-2. `Find verified reference data packs for EU AI Act compliance schedules or global VAT/GST digital thresholds.` *(107 chars)*
-3. `Preview the browser support decisions free sample pack and summarize what tables are included.` *(94 chars)*
-
----
-
-## Icon & Screenshot Specifications
-
-- **App Icon**: Square PNG or SVG (64x64 minimum for standard configuration; recommend supplying a crisp 512x512 PNG + SVG derived from `https://capsules.nolandsoftwarellc.com/favicon.svg` / `/favicon.png`, which is currently 256x256). High contrast on both light and dark themes, no misleading badges.
-- **Screenshots / Demo Visuals** *(for manual review & directory page)*:
-  1. **Search Results Card View**: ChatGPT conversation running Starter Prompt #1 showing the rendered capsule card widget with `Free sample` badge, `verified_at`, and `valid_until` dates.
-  2. **Pack Preview & Provenance**: Calling `preview_capsule` on `live-llm-cloud-gpu-pricing-matrix` displaying row verification counts (`VERIFIED` / `PARTIAL` / `UNVERIFIED`), SHA-256 checksum, and `Noland-Commercial-Use-1.0` license.
-  3. **Reading Verified Pricing Data**: Reading `data/gpu_prices.csv` rows from the free pack to compare published cloud GPU rates without scraping vendor pages.
+1. `Search Noland Context Capsules for free sample reference datasets and list their freshness dates.`
+2. `Preview the live-llm-cloud-gpu-pricing-matrix capsule and summarize its files, columns, and valid_until date.`
+3. `Get the free sample download link and SHA-256 checksum for browser-support-decisions.`
 
 ---
 
-## Reviewer Test Notes
+## Tool Annotation Justifications *(for OpenAI Portal Review)*
 
-- **Keyless testing**: `search_capsules`, `preview_capsule`, `check_capsule_rows`, `request_capsule`, and `buy_capsule` (which returns a Stripe Checkout link without charging) all work without authentication. Free sample packs include a direct `sample_url` in `preview_capsule`.
-- **Authenticated testing**: Provide a dedicated reviewer test key (NOT the owner key) via `Authorization: Bearer <key>` if OpenAI reviewers test `download_capsule` file reads.
-- **Domain Verification**: Requires serving `GET /.well-known/openai-apps-challenge` on the submitted HTTPS host (see `../PROPOSALS/server-changes-for-platforms.md`).
+Every tool on `/mcp/readonly` declares `{ "readOnlyHint": true, "destructiveHint": false, "openWorldHint": false }`:
+
+- **`search_capsules`**: Read-only search over Noland Context Capsules' own structured catalog. Never modifies state and never queries external third-party systems.
+- **`preview_capsule`**: Read-only lookup returning a single dataset's manifest metadata, file schemas, provenance, freshness dates, and 5 sample rows. Never modifies state.
+- **`download_free_sample`**: Read-only lookup returning the public `.zip` download URL, SHA-256 checksum, and byte size for free sample datasets only. Refuses non-sample IDs with a plain error message.
+
+---
+
+## Reviewer Test Cases *(Positive & Negative)*
+
+### Positive Test Cases
+1. **Catalog search:** *"Search Noland Context Capsules for free samples."* → Calls `search_capsules` (`free_only: true`) and returns free sample datasets including `live-llm-cloud-gpu-pricing-matrix`, `browser-support-decisions`, and `anthropic-api-2026-10-21-migration-traps`.
+2. **Manifest & schema preview:** *"Preview `live-llm-cloud-gpu-pricing-matrix` and show its verified_at, valid_until, and CSV files."* → Calls `preview_capsule` and returns manifest metadata, file schemas, and sample rows with zero commerce wording.
+3. **Free sample link & checksum:** *"Get the free sample zip URL and SHA-256 checksum for `browser-support-decisions`."* → Calls `download_free_sample` and returns a working HTTPS `/sample` URL and matching SHA-256 checksum.
+
+### Negative Test Cases
+1. **Invalid capsule ID:** *"Preview capsule `../etc/passwd`."* → Calls `preview_capsule` and returns a clean validation error (`id must be a capsule id...`).
+2. **Non-existent search query:** *"Search Noland Context Capsules for `quantum knitting`."* → Calls `search_capsules` and returns `count: 0` with `"Nothing matched."`.
+3. **Non-sample download request:** *"Download free sample for `us-saas-digital-sales-tax-nexus`."* → Calls `download_free_sample` and returns `"No free sample is available for this id."` with zero upsell or checkout links.
+
+---
+
+## Domain Verification Setup
+
+1. Open `https://platform.openai.com/apps-manage` and create a new App pointing to `https://capsules.nolandsoftwarellc.com/mcp/readonly`.
+2. Copy the domain verification token OpenAI issues for `capsules.nolandsoftwarellc.com`.
+3. Set `OPENAI_APPS_CHALLENGE_TOKEN=<token>` on the production server so `GET https://capsules.nolandsoftwarellc.com/.well-known/openai-apps-challenge` returns `200 text/plain` with the exact token.
+4. Click **Verify** in OpenAI's portal, upload the square icon (`antigravity/plugin/assets/logo.svg` or a 512x512 PNG export), paste the metadata/test cases above, and submit for review.
