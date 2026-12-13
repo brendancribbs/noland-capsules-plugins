@@ -1,0 +1,32 @@
+{
+  "name": "noland-context-capsules",
+  "version": "1.1.0",
+  "description": "Run pre-coding API/SDK trap checks (check_traps) and search, preview, and verify dated reference data packs from Noland Context Capsules over MCP.",
+  "author": {
+    "name": "Noland Software LLC",
+    "url": "https://capsules.nolandsoftwarellc.com"
+  },
+  "homepage": "https://capsules.nolandsoftwarellc.com",
+  "repository": "https://github.com/brendancribbs/noland-capsules-plugins",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Noland Context Capsules",
+    "shortDescription": "Verified data packs & traps",
+    "longDescription": "Connects Codex to Noland Context Capsules over Streamable HTTP MCP so agents can run pre-coding API/SDK trap checks (check_traps) and search, preview, verify, and download dated, source-checked reference data packs (pricing tables, rate limits, compliance schedules, tax thresholds, browser support, and fixtures). Free samples, catalog search/preview, and the Anthropic trap pack work immediately; paid packs use Stripe Checkout or user-supplied credits/pass keys.",
+    "developerName": "Noland Software LLC",
+    "category": "Developer Tools",
+    "capabilities": ["Interactive", "Read"],
+    "websiteURL": "https://capsules.nolandsoftwarellc.com",
+    "privacyPolicyURL": "https://capsules.nolandsoftwarellc.com/privacy",
+    "termsOfServiceURL": "https://capsules.nolandsoftwarellc.com/terms",
+    "defaultPrompt": [
+      "Check Noland Context Capsules for known API or SDK traps before I write code",
+      "Search Noland Context Capsules for the free LLM and GPU pricing pack and check its freshness dates",
+      "Find verified reference data packs for my stack or compliance task before running web research"
+    ],
+    "brandColor": "#0F766E",
+    "composerIcon": "./assets/logo.svg",
+    "logo": "./assets/logo.svg"
+  }
+}
