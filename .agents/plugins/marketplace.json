@@ -1,0 +1,20 @@
+{
+  "name": "noland-software-plugins",
+  "interface": {
+    "displayName": "Noland Software LLC"
+  },
+  "plugins": [
+    {
+      "name": "noland-context-capsules",
+      "source": {
+        "source": "local",
+        "path": "./codex/plugin"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}
