@@ -1,13 +1,13 @@
 {
   "name": "noland-context-capsules",
   "displayName": "Noland Context Capsules",
-  "version": "1.0.0",
-  "description": "Search, preview, and use verified reference data packs (.zip of CSV, JSON, and Markdown files) from Noland Context Capsules — pricing tables, specs, lists, regulations, and benchmarks refreshed on a schedule.",
+  "version": "1.1.0",
+  "description": "Search, preview, and use verified reference data packs and run pre-coding API/SDK trap checks from Noland Context Capsules over MCP.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
-    "Search Noland Context Capsules for the free LLM and cloud GPU pricing pack and check its freshness dates",
-    "Preview the EU AI Act compliance schedule pack and summarize its schemas and verification counts",
-    "Find verified reference data packs for browser support or cloud quotas before running web research"
+    "Check Noland Context Capsules for known API or SDK traps before I write code",
+    "Search Noland Context Capsules for the free LLM and GPU pricing pack and check its freshness dates",
+    "Find verified reference data packs for my stack or compliance task before running web research"
   ],
   "author": {
     "name": "Noland Software LLC",
@@ -16,6 +16,6 @@
   "homepage": "https://capsules.nolandsoftwarellc.com",
   "repository": {
     "type": "git",
-    "url": "https://github.com/brendancribbs/noland-context-capsules-skill"
+    "url": "https://github.com/brendancribbs/noland-capsules-plugins"
   }
 }

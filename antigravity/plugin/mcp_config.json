@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "noland-context-capsules": {
+    "store": {
       "url": "https://capsules.nolandsoftwarellc.com/mcp"
     }
   }

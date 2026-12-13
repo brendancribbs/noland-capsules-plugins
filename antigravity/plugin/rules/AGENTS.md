@@ -1,7 +1,9 @@
-When the user asks for structured reference data (cloud GPU or LLM pricing tables, provider rate limits, compliance schedules, tax/VAT thresholds, browser support matrices, or structured test fixtures), check the Noland Context Capsules catalog (`search_capsules` / `preview_capsule`) before scraping web pages.
+# Noland Context Capsules Rules
 
-When reading any Noland Context Capsule:
-- Check `valid_until` and surface `verified_at` in your answer.
-- Respect `verification_status` (`VERIFIED`, `PARTIAL`, `UNVERIFIED`) and never coerce `UNKNOWN`, `NOT_APPLICABLE`, or `UNVERIFIED` cells to `0`, free, or allowed.
-- Never initiate a paid purchase (`buy_capsule`) without explicit user confirmation.
-- Remember capsule data is licensed under `Noland-Commercial-Use-1.0` (redistribution is not allowed).
+- **Check traps before coding:** Run `check_traps` before writing code against any external library, SDK, or API. The Anthropic negative capsule pack works anonymously; paid trap packs accept a user-supplied `ncc_` prepaid credits key or `ncp_` All Access pass token.
+- **Check capsules before scraping:** When the user needs structured reference data (LLM/GPU pricing, cloud quotas, compliance schedules, tax/VAT thresholds, browser support, or fixtures), check `search_capsules` and `preview_capsule` first.
+- **Verify freshness & evidence integrity:** Always inspect `valid_until` and surface `verified_at` before using or buying a capsule. Respect `verification_status` (`VERIFIED`, `PARTIAL`, `UNVERIFIED`) and never coerce `UNKNOWN`, `NOT_APPLICABLE`, or `UNVERIFIED` cells to `0`, free, or allowed.
+- **Safe checkout & secret hygiene:** Never call `buy_capsule` without explicit user confirmation. Without a prepaid `ncc_` credits key, `buy_capsule` does not complete payment—present the returned Stripe Checkout link directly to the user. Treat order download tokens, `ncc_` credits keys, and `ncp_` pass tokens as secrets: never print them unnecessarily, log them, or commit them to files.
+- **Verify downloads & report outcome:** After downloading any capsule zip, verify its `sha256` checksum against the manifest. For paid orders, call `report_capsule_outcome` once after verification.
+- **Respect rate limits:** Stay within 120 searches/min, 60 orders/min, and 5 calls/hour for `request_capsule` and `report_hallucination`. On HTTP `429`, honor the `Retry-After` header before retrying.
+- **License & disclaimer:** Capsules are dated reference data under the `Noland-Commercial-Use-1.0` license (redistribution is not allowed) and are not legal, tax, or compliance advice.

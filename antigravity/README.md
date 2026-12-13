@@ -39,9 +39,9 @@ Copy `antigravity/plugin/` into your global Antigravity plugins directory (or `.
 Antigravity auto-discovers the plugin immediately. Open **Customizations** in the sidebar to confirm `Noland Context Capsules` is enabled.
 
 ### Optional: Using Your Personal Noland Context Capsules Key
-By default, `plugin/mcp_config.json` connects keyless to `https://capsules.nolandsoftwarellc.com/mcp` (supports `search_capsules`, `preview_capsule`, `check_capsule_rows`, `request_capsule`, `buy_capsule`, and free sample downloads via `sample_url`).
+By default, `plugin/mcp_config.json` connects anonymously over Streamable HTTP to `https://capsules.nolandsoftwarellc.com/mcp` (exposing all 8 tools: `search_capsules`, `preview_capsule`, `check_traps`, `buy_capsule`, `check_capsule_rows`, `report_capsule_outcome`, `request_capsule`, and `report_hallucination`).
 
-If you have a personal key from `https://capsules.nolandsoftwarellc.com/credits` or `/all-access` and want in-agent `download_capsule` file reads, you can point `mcp_config.json` to the local TypeScript stdio bridge in `../claude/desktop-mcpb/dist/index.js` with `NOLAND_CAPSULES_API_KEY` set in your local environment (never commit your key).
+Paid capsules and paid trap packs remain paywalled. If you hold an `ncc_` prepaid credits key from `https://capsules.nolandsoftwarellc.com/credits` or an `ncp_` All Access pass token from `/all-access`, you can pass it in tool calls (never commit keys to files).
 
 ## Validation & Live Testing
 
@@ -49,5 +49,6 @@ If you have a personal key from `https://capsules.nolandsoftwarellc.com/credits`
    ```bash
    agy plugin validate --strict ./antigravity/plugin
    ```
-2. Verify the live endpoint responds to the plugin's configured URL (`https://capsules.nolandsoftwarellc.com/mcp`) by running the live test in `../chatgpt` or `../claude/desktop-mcpb`, or by asking Antigravity:
-   > *"Search Noland Context Capsules for the free LLM and cloud GPU pricing pack and check its freshness dates."*
+2. Verify all 8 tools connect live against `https://capsules.nolandsoftwarellc.com/mcp` by asking Antigravity:
+   - *"Check Noland Context Capsules for known Anthropic API traps before I write code."*
+   - *"Search Noland Context Capsules for the free LLM and GPU pricing pack and check its freshness dates."*
