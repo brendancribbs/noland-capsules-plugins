@@ -1,8 +1,15 @@
 {
   "mcpServers": {
     "noland_context_capsules": {
-      "type": "http",
-      "url": "https://capsules.nolandsoftwarellc.com/mcp"
+      "type": "streamable-http",
+      "url": "https://capsules.nolandsoftwarellc.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "none"
+          }
+        }
+      }
     }
   }
 }
