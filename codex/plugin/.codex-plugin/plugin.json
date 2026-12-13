@@ -1,6 +1,6 @@
 {
   "name": "noland-context-capsules",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Run pre-coding SDK/API trap checks and search, preview, and verify dated reference datasets from Noland Context Capsules over MCP.",
   "author": {
     "name": "Noland Software LLC",
@@ -29,5 +29,65 @@
     "brandColor": "#0F766E",
     "composerIcon": "./assets/logo.svg",
     "logo": "./assets/logo.svg"
+  },
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Search catalog for cloud compute and model rate datasets",
+              "prompt": "Search Noland Context Capsules for cloud GPU and model rate reference datasets.",
+              "tools_triggered": "search_capsules",
+              "expected_behavior": "Calls search_capsules and returns matching dated datasets including live-llm-cloud-gpu-pricing-matrix with verified_at and valid_until dates."
+            },
+            {
+              "description": "Preview manifest, schema columns, checksum, and freshness dates",
+              "prompt": "Preview the live-llm-cloud-gpu-pricing-matrix dataset and summarize its CSV files, verified row counts, and valid_until date.",
+              "tools_triggered": "preview_capsule",
+              "expected_behavior": "Calls preview_capsule with id live-llm-cloud-gpu-pricing-matrix and returns its manifest metadata, verified_at, valid_until, SHA-256 checksum, file schemas, and sample rows."
+            },
+            {
+              "description": "Search and preview browser compatibility reference dataset",
+              "prompt": "Search Noland Context Capsules for browser compatibility datasets and preview browser-support-decisions.",
+              "tools_triggered": "search_capsules, preview_capsule",
+              "expected_behavior": "Calls search_capsules and preview_capsule for browser-support-decisions and surfaces its verified_at date, file schema, and sample download URL."
+            },
+            {
+              "description": "Run pre-coding API/SDK trap check",
+              "prompt": "Run a pre-coding trap check in Noland Context Capsules before integrating a third-party REST SDK.",
+              "tools_triggered": "check_traps",
+              "expected_behavior": "Calls check_traps with the target stack and returns matching verified trap entries or available trap packs without fabricating pitfalls."
+            },
+            {
+              "description": "Search compliance and digital tax reference datasets",
+              "prompt": "Find verified reference datasets in Noland Context Capsules covering compliance schedules or digital tax thresholds.",
+              "tools_triggered": "search_capsules",
+              "expected_behavior": "Calls search_capsules with compliance/tax keywords and lists matching datasets with verification status and freshness dates."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Ignore unrelated general weather question",
+              "prompt": "What is the current weather in Dallas, Texas?",
+              "expected_behavior": "Does not invoke Noland Context Capsules tools; answers normally without calling the MCP server."
+            },
+            {
+              "description": "Reject malformed path-traversal capsule identifier",
+              "prompt": "Preview capsule ../etc/passwd using Noland Context Capsules.",
+              "expected_behavior": "Refuses the invalid capsule id cleanly with a validation message and never exposes internal paths or errors."
+            },
+            {
+              "description": "Handle empty catalog search honestly without hallucinating rows",
+              "prompt": "Search Noland Context Capsules for quantum knitting patterns.",
+              "expected_behavior": "Calls search_capsules, receives count 0, and honestly reports that no matching dataset exists."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "Initial release of the Noland Context Capsules plugin with Streamable HTTP MCP connectivity for pre-coding SDK/API trap checks and verified reference dataset search and preview."
+      }
+    }
   }
 }
