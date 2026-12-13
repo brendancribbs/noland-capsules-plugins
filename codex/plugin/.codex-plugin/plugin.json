@@ -1,7 +1,7 @@
 {
   "name": "noland-context-capsules",
-  "version": "1.1.0",
-  "description": "Run pre-coding API/SDK trap checks (check_traps) and search, preview, and verify dated reference data packs from Noland Context Capsules over MCP.",
+  "version": "1.1.1",
+  "description": "Run pre-coding SDK/API trap checks and search, preview, and verify dated reference datasets from Noland Context Capsules over MCP.",
   "author": {
     "name": "Noland Software LLC",
     "url": "https://capsules.nolandsoftwarellc.com"
@@ -13,17 +13,18 @@
   "interface": {
     "displayName": "Noland Context Capsules",
     "shortDescription": "Verified data packs & traps",
-    "longDescription": "Connects Codex to Noland Context Capsules over Streamable HTTP MCP so agents can run pre-coding API/SDK trap checks (check_traps) and search, preview, verify, and download dated, source-checked reference data packs (pricing tables, rate limits, compliance schedules, tax thresholds, browser support, and fixtures). Free samples, catalog search/preview, and the Anthropic trap pack work immediately; paid packs use Stripe Checkout or user-supplied credits/pass keys.",
+    "longDescription": "Connects to Noland Context Capsules over Streamable HTTP MCP so developers can run pre-coding SDK and API trap checks (check_traps) and search, preview, and verify dated, source-checked reference datasets—including cloud compute specifications, rate limits, compliance schedules, tax thresholds, browser compatibility matrices, and test fixtures.",
     "developerName": "Noland Software LLC",
     "category": "Developer Tools",
     "capabilities": ["Interactive", "Read"],
     "websiteURL": "https://capsules.nolandsoftwarellc.com",
+    "supportURL": "https://capsules.nolandsoftwarellc.com/request",
     "privacyPolicyURL": "https://capsules.nolandsoftwarellc.com/privacy",
     "termsOfServiceURL": "https://capsules.nolandsoftwarellc.com/terms",
     "defaultPrompt": [
       "Check Noland Context Capsules for known API or SDK traps before I write code",
-      "Search Noland Context Capsules for the free LLM and GPU pricing pack and check its freshness dates",
-      "Find verified reference data packs for my stack or compliance task before running web research"
+      "Search Noland Context Capsules for cloud compute reference datasets and check their freshness dates",
+      "Preview a Noland Context Capsules dataset manifest and summarize its schemas and verified row counts"
     ],
     "brandColor": "#0F766E",
     "composerIcon": "./assets/logo.svg",
