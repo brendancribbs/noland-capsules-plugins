@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "noland_context_capsules": {
+      "type": "http",
+      "url": "https://capsules.nolandsoftwarellc.com/mcp"
+    }
+  }
+}

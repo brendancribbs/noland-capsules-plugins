@@ -1,0 +1,17 @@
+{
+  "name": "Noland Software Plugins",
+  "description": "Official Noland Context Capsules MCP plugin for Grok and Grok Bot",
+  "owner": {
+    "name": "Noland Software LLC",
+    "email": "support@nolandsoftwarellc.com"
+  },
+  "plugins": [
+    {
+      "name": "noland-context-capsules",
+      "description": "Run pre-coding SDK/API trap checks (check_traps) and search, preview, and verify dated reference datasets from Noland Context Capsules over Streamable HTTP MCP.",
+      "source": {
+        "path": "grok/plugin"
+      }
+    }
+  ]
+}
