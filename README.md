@@ -18,6 +18,7 @@ All platform packages share one live Streamable HTTP MCP engine (`https://capsul
 | **Grok Bot / Grok Build** | [`grok/`](./grok/) | Native Grok plugin bundle (`plugin.json`, `.mcp.json`, `skills/`, `assets/logo.svg`), install guide, and root `.grok-plugin/marketplace.json`. |
 | **VS Code / GitHub Copilot** | [`vscode/`](./vscode/) | One-click `vscode:mcp/install` links, Official MCP Registry `server.json` (`v1.1.0`), and automated GitHub OIDC publish workflow (`.github/workflows/publish-mcp-registry.yml`). |
 | **Perplexity** | [`perplexity/`](./perplexity/) | Remote Streamable HTTP connector guide (Web, Mac App, Agent API) and ready-to-submit Connector Proposal copy (`PROPOSAL.md`). |
+| **Cognition Devin / Windsurf** | [`devin/`](./devin/) | Ready-to-use `mcp_config.json`, `SKILL.md`, and setup guide for Devin, Devin Desktop, and Windsurf (`Customize → MCPs`). |
 | **ChatGPT (OpenAI Apps)** | [`chatgpt/`](./chatgpt/) | Guideline 5.1–compliant `/mcp/readonly` directory listing copy (`LISTING.md`), test cases, and optional Apps SDK wrapper. |
 | **Anthropic Claude** | [`claude/`](./claude/) | Remote Connector listing copy, Claude Desktop `.mcpb` bundle, and Claude Code plugin manifest. |
 
