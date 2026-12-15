@@ -1,0 +1,46 @@
+# Wiring coverage
+
+Use preflight_project with public dependencies. Live matches take precedence over this release inventory.
+
+- wire-anthropic-sdk-prompt-caching-tool-loop — Anthropic SDK prompt caching and bounded tool loops
+- wire-axum-sqlx-jwt-graceful-shutdown — Axum 0.8 + SQLx WAL, JWT extraction and graceful shutdown
+- wire-better-auth-drizzle-nextjs-session-rbac — Better Auth + Next.js 15 and Drizzle session permissions
+- wire-cf-durable-objects-hibernation-ws — Cloudflare Workers + Durable Objects WebSocket Hibernation API + DO SQLite Gap-Recovery Reconnect
+- wire-cf-queues-d1-idempotent-dlq-consumer — Cloudflare Queues + D1 idempotent consumer and dead letters
+- wire-django-ninja-async-outbox-idempotency — Django Ninja async writes, outbox and idempotency
+- wire-electron-preload-contextbridge-ipc-sqlite — Electron isolated preload, IPC and SQLite
+- wire-express-bullmq-sse-job-progress-reconnect — Express 5 + BullMQ 6 resumable job progress over SSE
+- wire-fastapi-celery-redis-idempotent-tasks — FastAPI + Celery 5 Redis tasks and post-commit outbox
+- wire-fastapi-sqlalchemy-async-rls-alembic — FastAPI + async SQLAlchemy tenant isolation and Alembic
+- wire-firebase-admin-nextjs-session-cookies-claims — Next.js 15 Firebase Admin session cookies and claims
+- wire-google-genai-structured-tools-cache-retry — Gemini structured output, tools and retry limits
+- wire-inngest-drizzle-idempotent-fanout-dlq — Inngest 3 + Drizzle fan-out, replay and dead letters
+- wire-langgraph-postgres-hitl-interrupt-resume — LangGraph interrupt and resume with tenant-scoped checkpoints
+- wire-livekit-voice-agent-turn-state-webhooks — LiveKit Voice Agent Turn-State Cancellation, AMD Voicemail Routing & HMAC Post-Call Webhooks
+- wire-mcp-v2-oauth21-stripe-metering — MCP Server v2 Stateless HTTP + Hono OAuth 2.1 JWKS Auth + Non-Blocking Stripe Billing Metering
+- wire-nextjs-authjs-v5-drizzle-jwt-rotation — Next.js 15 + Auth.js v5 JWT claims and Drizzle revocation
+- wire-nextjs-clerk-svix-webhooks-drizzle — Next.js 15 + Clerk, Svix and Drizzle webhook sync
+- wire-nextjs-posthog-server-client-consent-flags — Next.js 15 consent, PostHog capture and feature flags
+- wire-nextjs-prisma-tenant-rls-transactions — Next.js 15 + Prisma tenant isolation and atomic transactions
+- wire-nextjs-s3-r2-presigned-uploads-av-verify — Next.js 15 + S3/R2 presigned uploads and PNG verification
+- wire-nextjs-sentry-v9-app-router-pii-scrub — Next.js 15 App Router + Sentry v9 runtime selection and PII filtering
+- wire-nextjs-stripe-billing-portal-seat-proration — Next.js 15 + Stripe Billing Portal and seat proration
+- wire-nextjs-stripe-checkout-webhooks — Next.js 15 App Router + Stripe v17 Checkout Sessions & Idempotent Webhook Fulfillment
+- wire-nextjs-supabase-ssr-rls-auth — Next.js 15 + Supabase SSR cookie refresh and tenant RLS
+- wire-nextjs-trpc-v11-rsc-hydration-auth — Next.js 15 + tRPC 11 authenticated RSC hydration
+- wire-openai-agents-sdk-guardrails-handoffs — OpenAI Agents SDK guardrails and scoped handoffs
+- wire-otel-node-hono-drizzle-trace-propagation — OpenTelemetry + Hono and Drizzle trace propagation
+- wire-postgres-transactional-outbox-bullmq — PostgreSQL Transactional Outbox (Drizzle + FOR UPDATE SKIP LOCKED) to BullMQ v6 Deduplicated Relay
+- wire-pydantic-ai-mcp-tool-approval-audit — Pydantic AI + MCP tool approval and audit trail
+- wire-resend-react-email-drizzle-idempotent-webhooks — Resend + React email and Drizzle suppression webhooks
+- wire-shopify-app-hmac-gdpr-webhooks-billing — Shopify signed webhooks, billing and privacy requests
+- wire-slack-bolt-events-hmac-ack-async-worker — Slack signed events, fast acknowledgement and async replies
+- wire-stripe-connect-marketplace-webhooks-ledger — Stripe Connect 17 + Drizzle double-entry webhook ledger
+- wire-supabase-pgvector-hybrid-rag-rls-ingest — Supabase + pgvector hybrid retrieval and atomic ingestion
+- wire-sveltekit-drizzle-lucia-csrf-sessions — SvelteKit 2 Drizzle sessions, renewal and CSRF
+- wire-tauri-v2-rust-ipc-sqlite-sidecar — Tauri v2 Rust IPC Commands + Pooled SQLite WAL Mode + Supervised JSON-RPC Child Sidecar
+- wire-trigger-dev-v3-drizzle-idempotent-runs — Trigger.dev v3 tenant queues and Drizzle checkpoints
+- wire-twilio-webhooks-signature-idempotent-optout — Twilio signed webhooks, deduplication and opt-outs
+- wire-upstash-ratelimit-hono-edge-sliding-window — Upstash Redis + Hono sliding-window limits
+- wire-vercel-ai-sdk-streaming-tools-persistence — Vercel AI SDK streaming tools and turn persistence
+- wire-webhook-idempotency-node — Node.js + Hono + Zod Raw-Body HMAC Webhook Verification & Idempotent Event Dispatch

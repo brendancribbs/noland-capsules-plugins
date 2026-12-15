@@ -1,14 +1,14 @@
 {
   "name": "noland-context-capsules",
   "displayName": "Noland Context Capsules",
-  "version": "1.0.0",
-  "description": "Search, preview, and use verified reference data packs (.zip of CSV, JSON, and Markdown files) from Noland Context Capsules before running ad-hoc web research.",
+  "version": "2.0.0",
+  "description": "Check integration wiring and SDK upgrades, verify completed code and look up API pricing, limits and quotas.",
   "author": {
     "name": "Noland Software LLC",
     "url": "https://capsules.nolandsoftwarellc.com"
   },
   "homepage": "https://capsules.nolandsoftwarellc.com",
-  "repository": "https://github.com/brendancribbs/noland-context-capsules-skill",
+  "repository": "https://github.com/brendancribbs/noland-capsules-plugins",
   "license": "MIT",
   "keywords": [
     "reference-data",

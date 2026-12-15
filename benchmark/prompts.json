@@ -1,0 +1,107 @@
+[
+  [
+    "Add Stripe subscription checkout and signed webhooks to my Next.js 15 app.",
+    "next@15 stripe",
+    "checkout webhooks",
+    "stripe"
+  ],
+  [
+    "Center a card horizontally and vertically using CSS flexbox."
+  ],
+  [
+    "Implement a Postgres transactional outbox using Drizzle and BullMQ.",
+    "pg drizzle-orm bullmq",
+    "transactional outbox",
+    "outbox"
+  ],
+  [
+    "Exchange Firebase ID tokens for secure session cookies in Next.js.",
+    "firebase-admin next",
+    "session cookies",
+    "firebase"
+  ],
+  [
+    "Add retry-safe BullMQ jobs and stream progress through Express.",
+    "express bullmq",
+    "job retries",
+    "bullmq"
+  ],
+  [
+    "Compare current GPU rental pricing for LLM inference.",
+    "gpu",
+    "GPU pricing",
+    "gpu"
+  ],
+  [
+    "Write a pure regular expression that accepts five decimal digits."
+  ],
+  [
+    "Handle Shopify billing events and customer deletion webhooks using Hono and Drizzle.",
+    "@shopify/shopify-api hono drizzle-orm",
+    "billing webhook",
+    "shopify"
+  ],
+  [
+    "Wire Gemini function calling into TypeScript with Zod JSON validation.",
+    "@google/genai zod",
+    "function calling",
+    "genai"
+  ],
+  [
+    "Review my completed Slack Hono and Drizzle event worker for duplicate replies.",
+    "@slack/web-api hono drizzle-orm",
+    "event deduplication",
+    "slack"
+  ],
+  [
+    "Sort a JavaScript array of numbers without mutating it."
+  ],
+  [
+    "Add signed Twilio opt-out webhooks behind a proxy using Hono and Drizzle.",
+    "twilio hono drizzle-orm",
+    "opt out webhook",
+    "twilio"
+  ],
+  [
+    "Upgrade our Next.js 14 Stripe checkout handler to Next.js 15.",
+    "next@15 stripe",
+    "checkout upgrade",
+    "stripe"
+  ],
+  [
+    "Check cloud egress quotas across regions before estimating costs.",
+    "cloud",
+    "cloud quotas",
+    "quota"
+  ],
+  [
+    "Explain git rebase in plain English."
+  ],
+  [
+    "Check my existing SvelteKit Drizzle session middleware for CSRF mistakes.",
+    "@sveltejs/kit drizzle-orm",
+    "session csrf",
+    "sveltekit"
+  ],
+  [
+    "Install posthog-node for Next.js analytics with consent gating.",
+    "posthog-node next",
+    "consent flags",
+    "posthog"
+  ],
+  [
+    "Build idempotent async endpoints in Django Ninja with a transactional outbox.",
+    "django django-ninja",
+    "async outbox",
+    "django"
+  ],
+  [
+    "Draft a short README for a personal poetry collection."
+  ],
+  [
+    "Connect Trigger.dev v3 tasks to Drizzle with checkpoints for retries.",
+    "@trigger.dev/sdk@3 drizzle-orm",
+    "task retry",
+    "trigger"
+  ]
+]

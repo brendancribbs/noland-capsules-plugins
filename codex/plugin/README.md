@@ -1,18 +1,19 @@
-# Noland Context Capsules — OpenAI Codex Plugin
+# Noland Context Capsules 2.0
 
-Connect OpenAI Codex directly to **Noland Context Capsules** ([capsules.nolandsoftwarellc.com](https://capsules.nolandsoftwarellc.com)) over Streamable HTTP MCP (`https://capsules.nolandsoftwarellc.com/mcp`) with zero manual config.
+## Set up proactive checks
 
-## What's Included
+Connect the client to the Streamable HTTP MCP endpoint `https://capsules.nolandsoftwarellc.com/mcp`. The separate `/mcp/readonly` endpoint supports catalog lookup only. Confirm that `tools/list` contains `preflight_project`. Until it does, use `check_traps` and a wiring search.
 
-- **Remote MCP Server (`.mcp.json`)**: Connects anonymously to `https://capsules.nolandsoftwarellc.com/mcp` exposing all 8 live tools (`search_capsules`, `preview_capsule`, `check_traps`, `buy_capsule`, `check_capsule_rows`, `report_capsule_outcome`, `request_capsule`, `report_hallucination`).
-- **Skill (`skills/noland-context-capsules/SKILL.md`)**: Teaches Codex to run `check_traps` before coding against external SDKs/APIs, check verified capsules before web scraping, verify `valid_until` and zip SHA-256 checksums, protect tokens, and require explicit user confirmation before any paid purchase.
+After installation, open a terminal in the target project. Run `node /absolute/path/to/plugin/scripts/onboard.mjs` with Node 22+. Choose Codex, Claude, Gemini, Cursor or Copilot. Review the path and exact block. Only typing `APPLY` authorizes a write. The wizard never scans source or sends data. It edits one project file. Run it again to change mode. To remove the rule, delete the marked block. Start a fresh session after changing rules.
 
-## Keys & Paywall
+- **Automatic (recommended)** checks relevant integrations before and after coding and looks up reference data.
+- **Balanced** covers auth, billing, migrations, webhooks, queues, isolation, dependency changes and pricing or limits.
+- **Manual** requires an explicit request. Remove conflicting independent rules if necessary. Client policies and model decisions still govern activation.
 
-Free catalog search, previews, free sample packs, and the Anthropic trap pack work out of the box with no login. Paid packs remain paywalled behind Stripe Checkout (`buy_capsule`), prepaid `ncc_` credits keys, or `ncp_` All Access pass tokens.
+The three task skills cover planned changes, verification of completed integrations, and verified pricing or limits. All 42 release contracts are listed in `wiring-index.md`. Use public package names and optional versions only, plus a short generic intent. Never upload a manifest or code. No lifecycle hooks or install-time edits. For clients without skill loading, use generated project rules.
 
-## Privacy, Terms & License
+Ask for a verification receipt to see actual evidence. The local formatter in `scripts/receipt.mjs` accepts checked dependencies, applied contracts, findings and executed integration checks. It suppresses trivial or empty reports. Paid upgrades require explicit approval and a person completing Stripe Checkout. The automatic workflow never calls purchasing or reporting tools.
 
-- Privacy Policy: https://capsules.nolandsoftwarellc.com/privacy
-- Terms of Sale: https://capsules.nolandsoftwarellc.com/terms
-- License: `Noland-Commercial-Use-1.0` (redistribution not allowed; reference data only, not legal, tax, or compliance advice).
+[Privacy](https://capsules.nolandsoftwarellc.com/privacy) · [Terms](https://capsules.nolandsoftwarellc.com/terms) · [Rules](https://capsules.nolandsoftwarellc.com/rules)
+
+Reference data only. Respect Noland-Commercial-Use-1.0 and do not redistribute licensed datasets.

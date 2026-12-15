@@ -1,0 +1,8 @@
+---
+name: preflight-stack-integrations
+description: Before adding, connecting or upgrading external libraries, SDKs, services, frameworks, APIs or dependencies. Use verify-integration-code for completed work and lookup-verified-pricing-and-limits for data questions.
+---
+
+Respect the user's configured mode. Manual requires an explicit request to use this tool. Balanced limits use to dependency changes, pricing and limits, auth, billing, webhooks, queues, data isolation and migrations. Automatic covers relevant integrations and reference questions. Skip unrelated tasks, simple local edits and duplicate lookups. Never send source, manifests, prompts, file paths, private package names, customer identifiers or secrets. Use trusted transport headers for existing access only. Never buy, spend credits or submit reports automatically. Paid upgrades require user approval and human Stripe Checkout.
+
+Call preflight_project first with public stack names (optional @version, e.g. next@15) and a short generic intent. Inspect dependencies locally. Use concrete package names for all participating libraries. Never upload lockfiles. The live catalog matches all 42 wiring contracts across npm, PyPI and Cargo. See ../../wiring-index.md for coverage. Check warnings, affected ranges, access and omitted counts. Narrow large stacks by integration. Preview relevant IDs with preview_capsule. If preflight is unavailable, use check_traps and search_capsules with capsule_type wiring. Use authorized local contracts or verified samples to plan changes and tests. Compare pins with installed versions. Missing matches do not establish compatibility. Hand off completed work to verify-integration-code.

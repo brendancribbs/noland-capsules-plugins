@@ -1,10 +1,25 @@
 # Noland Context Capsules — Anthropic Claude Packages
 
+## Set up proactive checks
+
+Connect the client to the Streamable HTTP MCP endpoint `https://capsules.nolandsoftwarellc.com/mcp`. The separate `/mcp/readonly` endpoint supports catalog lookup only. Confirm that `tools/list` contains `preflight_project`. Until it does, use `check_traps` and a wiring search.
+
+After installation, open a terminal in the target project. Run `node /absolute/path/to/plugin/scripts/onboard.mjs` with Node 22+. Choose Codex, Claude, Gemini, Cursor or Copilot. Review the path and exact block. Only typing `APPLY` authorizes a write. The wizard never scans source or sends data. It edits one project file. Run it again to change mode. To remove the rule, delete the marked block. Start a fresh session after changing rules.
+
+- **Automatic (recommended)** checks relevant integrations before and after coding and looks up reference data.
+- **Balanced** covers auth, billing, migrations, webhooks, queues, isolation, dependency changes and pricing or limits.
+- **Manual** requires an explicit request. Remove conflicting independent rules if necessary. Client policies and model decisions still govern activation.
+
+The three task skills cover planned changes, verification of completed integrations, and verified pricing or limits. All 42 release contracts are listed in `wiring-index.md`. Use public package names and optional versions only, plus a short generic intent. Never upload a manifest or code. No lifecycle hooks or install-time edits. For clients without skill loading, use generated project rules.
+
+Ask for a verification receipt to see actual evidence. The local formatter in `scripts/receipt.mjs` accepts checked dependencies, applied contracts, findings and executed integration checks. It suppresses trivial or empty reports. Paid upgrades require explicit approval and a person completing Stripe Checkout. The automatic workflow never calls purchasing or reporting tools.
+
+
 This folder contains three distribution packages for Anthropic's Claude ecosystem, all backed by the same live engine (`https://capsules.nolandsoftwarellc.com/mcp`):
 
 1. **[`remote-connector/`](./remote-connector/LISTING.md)** — Ready-to-submit listing copy and pre-submission audit for the **Claude Connectors Directory** (`claude.ai/directory/manage`).
 2. **[`desktop-mcpb/`](./desktop-mcpb/)** — A one-click **Claude Desktop Extension (`.mcpb`, manifest v0.3)** built in TypeScript. Useful because Claude Desktop's remote connectors require OAuth 2.0, whereas `.mcpb` lets users optionally enter their personal Noland Context Capsules key in Claude Desktop's native secure keychain UI (`user_config`) while also working keyless for free packs.
-3. **[`claude-code-plugin/`](./claude-code-plugin/)** — A **Claude Code plugin** (`.claude-plugin/plugin.json`, `marketplace.json`, `.mcp.json`, plus `skills/noland-context-capsules/SKILL.md`) that teaches Claude Code to check Noland Context Capsules *before* doing ad-hoc web research for reference data.
+3. **[`claude-code-plugin/`](./claude-code-plugin/)** — A **Claude Code plugin** (`.claude-plugin/plugin.json`, `marketplace.json`, `.mcp.json`, plus `skills/*/SKILL.md`) with dedicated integration, verification and pricing skills.
 
 ## Official Docs Referenced
 

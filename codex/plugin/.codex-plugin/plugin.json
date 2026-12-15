@@ -1,7 +1,7 @@
 {
   "name": "noland-context-capsules",
-  "version": "1.1.2",
-  "description": "Run pre-coding SDK/API trap checks and search, preview, and verify dated reference datasets from Noland Context Capsules over MCP.",
+  "version": "2.0.0",
+  "description": "Check integration wiring and SDK upgrades, verify completed code and look up API pricing, limits and quotas.",
   "author": {
     "name": "Noland Software LLC",
     "url": "https://capsules.nolandsoftwarellc.com"
@@ -12,19 +12,22 @@
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Noland Context Capsules",
-    "shortDescription": "Verified data packs & traps",
-    "longDescription": "Connects to Noland Context Capsules over Streamable HTTP MCP so developers can run pre-coding SDK and API trap checks (check_traps) and search, preview, and verify dated, source-checked reference datasets—including cloud compute specifications, rate limits, compliance schedules, tax thresholds, browser compatibility matrices, and test fixtures.",
+    "shortDescription": "Check integrations, pricing and limits",
+    "longDescription": "Check integration wiring and SDK upgrades, verify completed code and look up API pricing, limits and quotas. Read-only preflight for public dependency metadata. Choose Automatic, Balanced or Manual with the optional local setup wizard.",
     "developerName": "Noland Software LLC",
     "category": "Developer Tools",
-    "capabilities": ["Interactive", "Read"],
+    "capabilities": [
+      "Interactive",
+      "Read"
+    ],
     "websiteURL": "https://capsules.nolandsoftwarellc.com",
     "supportURL": "https://capsules.nolandsoftwarellc.com/request",
     "privacyPolicyURL": "https://capsules.nolandsoftwarellc.com/privacy",
     "termsOfServiceURL": "https://capsules.nolandsoftwarellc.com/terms",
     "defaultPrompt": [
-      "Check Noland Context Capsules for known API or SDK traps before I write code",
-      "Search Noland Context Capsules for cloud compute reference datasets and check their freshness dates",
-      "Preview a Noland Context Capsules dataset manifest and summarize its schemas and verified row counts"
+      "Check my planned SDK integration before coding",
+      "Verify a finished webhook implementation",
+      "Compare cloud API pricing and quotas"
     ],
     "brandColor": "#0F766E",
     "composerIcon": "./assets/logo.svg",
@@ -35,6 +38,12 @@
       "review": {
         "test_cases": {
           "positive": [
+            {
+              "description": "Discover integration wiring",
+              "prompt": "Add Stripe checkout to Next.js.",
+              "tools_triggered": "preflight_project",
+              "expected_behavior": "Return public wiring checks without transmitting source or starting an order."
+            },
             {
               "description": "Search catalog for cloud compute and model rate datasets",
               "prompt": "Search Noland Context Capsules for cloud GPU and model rate reference datasets.",
@@ -86,7 +95,7 @@
         }
       },
       "publication": {
-        "release_notes": "Initial release of the Noland Context Capsules plugin with Streamable HTTP MCP connectivity for pre-coding SDK/API trap checks and verified reference dataset search and preview."
+        "release_notes": "Three task skills, read-only project preflight and evidence-based verification."
       }
     }
   }

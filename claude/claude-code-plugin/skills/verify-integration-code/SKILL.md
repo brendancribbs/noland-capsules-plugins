@@ -1,0 +1,10 @@
+---
+name: verify-integration-code
+description: After implementation or for review of existing integration code. Skip new builds until verification, pure local helpers and pricing questions.
+---
+
+Respect the user's configured mode. Manual requires an explicit request to use this tool. Balanced limits use to dependency changes, pricing and limits, auth, billing, webhooks, queues, data isolation and migrations. Automatic covers relevant integrations and reference questions. Skip unrelated tasks, simple local edits and duplicate lookups. Never send source, manifests, prompts, file paths, private package names, customer identifiers or secrets. Use trusted transport headers for existing access only. Never buy, spend credits or submit reports automatically. Paid upgrades require user approval and human Stripe Checkout.
+
+For planned work, switch to preflight-stack-integrations and call preflight_project before editing. Only verify after implementation. Reuse prior preflight evidence. If absent, call preflight_project first for the public stack and a generic review intent. Only if preflight is unavailable, use search_capsules with capsule_type wiring. Match all 42 wiring contracts through the server, including those listed in ../../wiring-index.md. Preview relevant IDs and check freshness. For accessible, checksum-verified contracts inspect file topology, invariants, failure traps and assertions locally. Run relevant tests and compare actual behavior, including invalid inputs and retries. Clearly distinguish public suggestions from verified contract checks. If locked, state the gap and test independently. Never upload code for review.
+
+When requested, show a short receipt only for a concrete finding, an applicable contract actually used or an integration assertion actually executed. Skip trivial edits, clean empty reviews and discovery-only runs. Count distinct dependencies checked, contracts read and applied, mistakes found, confirmed fixes and checks passed. Cite the specific artifact, failing case or test output. Never count a preview as a contract or a proposed check as passed.
