@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "noland-context-capsules": {
+      "command": "uvx",
+      "args": [
+        "noland-capsules-mcp"
+      ]
+    }
+  }
+}
