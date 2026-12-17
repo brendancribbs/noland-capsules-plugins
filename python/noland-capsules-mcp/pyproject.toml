@@ -1,0 +1,55 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "noland-capsules-mcp"
+version = "0.1.1"
+description = "Local stdio MCP bridge, freshness-aware disk cache, and zip verifier for Noland Context Capsules (Ollama, LM Studio, Goose, Cline, Open WebUI)."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+    { name = "Noland Software LLC" }
+]
+keywords = [
+    "mcp",
+    "model-context-protocol",
+    "ollama",
+    "local-ai",
+    "context-capsules",
+    "anti-hallucination",
+    "noland"
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/brendancribbs/noland-capsules-plugins"
+Documentation = "https://capsules.nolandsoftwarellc.com/llms.txt"
+Repository = "https://github.com/brendancribbs/noland-capsules-plugins"
+
+[project.scripts]
+noland-capsules-mcp = "noland_capsules_mcp.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/noland_capsules_mcp"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "src/noland_capsules_mcp/**",
+    "tests/**",
+    "README.md",
+    "LICENSE",
+]
