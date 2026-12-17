@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "noland-context-capsules": {
+      "command": "uvx",
+      "args": [
+        "noland-capsules-mcp"
+      ],
+      "env": {
+        "NOLAND_PASS_TOKEN": "ncp_your_pass_token_here",
+        "NOLAND_API_KEY": "ncc_live_your_credits_key_here"
+      }
+    }
+  }
+}

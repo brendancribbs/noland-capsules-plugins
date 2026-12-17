@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "noland-context-capsules": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "https://capsules.nolandsoftwarellc.com/mcp/readonly"
+      ]
+    }
+  }
+}

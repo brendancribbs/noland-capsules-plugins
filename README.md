@@ -36,6 +36,7 @@ All platform packages share one live Streamable HTTP MCP engine (`https://capsul
 | **Cognition Devin / Windsurf** | [`devin/`](./devin/) | Ready-to-use `mcp_config.json`, `SKILL.md`, and setup guide for Devin, Devin Desktop, and Windsurf (`Customize → MCPs`). |
 | **ChatGPT (OpenAI Apps)** | [`chatgpt/`](./chatgpt/) | Guideline 5.1–compliant `/mcp/readonly` directory listing copy (`LISTING.md`), test cases, and optional Apps SDK wrapper. |
 | **Anthropic Claude** | [`claude/`](./claude/) | Remote Connector listing copy, Claude Desktop `.mcpb` bundle, and Claude Code plugin manifest. |
+| **Local AI / Ollama** | [`local-ai/`](./local-ai/) · [`python/noland-capsules-mcp/`](./python/noland-capsules-mcp/) | Zero-code configs (`mcp-remote`, Open WebUI, LM Studio), first-party `uvx noland-capsules-mcp` Python bridge source, compact local `SYSTEM_PROMPT.md`, and zero-dependency `examples/ollama_bridge.py`. |
 
 ## Proposals (Design Only — Not Deployed)
 

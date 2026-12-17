@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "noland-context-capsules": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "https://capsules.nolandsoftwarellc.com/mcp",
+        "--header",
+        "X-Pass-Token:${NOLAND_PASS_TOKEN}"
+      ],
+      "env": {
+        "NOLAND_PASS_TOKEN": "ncp_your_pass_token_here"
+      }
+    }
+  }
+}
