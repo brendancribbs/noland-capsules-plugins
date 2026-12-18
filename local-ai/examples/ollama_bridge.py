@@ -12,7 +12,7 @@ Usage:
 Optional environment variables:
   NOLAND_PASS_TOKEN  All Access pass token (ncp_...) sent as X-Pass-Token
   NOLAND_API_KEY     Prepaid credits key (ncc_...) sent as X-Api-Key
-  OLLAMA_HOST        Ollama base URL (default: http://localhost:11434)
+  OLLAMA_HOST        Ollama base URL or host:port without http:// (default: http://localhost:11434)
 """
 
 from __future__ import annotations
@@ -145,6 +145,14 @@ def to_ollama_tools(mcp_tools: list[dict[str, Any]]) -> list[dict[str, Any]]:
     ]
 
 
+def normalize_ollama_host(ollama_host: str) -> str:
+    """Accept an Ollama base URL or a bare host:port."""
+    host = ollama_host.strip() or DEFAULT_OLLAMA_HOST
+    if not host.lower().startswith(("http://", "https://")):
+        host = "http://" + host
+    return host.rstrip("/")
+
+
 def ollama_chat(
     ollama_host: str,
     *,
@@ -154,7 +162,7 @@ def ollama_chat(
     num_ctx: int = 65536,
     timeout: float = 120.0,
 ) -> dict[str, Any]:
-    url = f"{ollama_host.rstrip('/')}/api/chat"
+    url = f"{normalize_ollama_host(ollama_host)}/api/chat"
     payload = {
         "model": model,
         "messages": messages,
@@ -183,6 +191,7 @@ def run_agent(
     num_ctx: int = 65536,
     max_turns: int = 8,
 ) -> str:
+    ollama_host = normalize_ollama_host(ollama_host)
     mcp = StatelessMcpClient(
         mcp_url,
         api_key=os.environ.get("NOLAND_API_KEY"),
