@@ -13,7 +13,7 @@
 - **Remote Server URL**: `https://capsules.nolandsoftwarellc.com/mcp`
 - **Transport**: Streamable HTTP (stateless HTTPS `POST`, port 443)
 - **Authentication Mode**:
-  - **Public / Keyless submission (ready today)**: No authentication required for `search_capsules`, `preview_capsule`, `check_capsule_rows`, `request_capsule`, `report_capsule_outcome`, and `buy_capsule` (returns a Stripe Checkout link; a human completes payment). Free sample packs include a direct `sample_url`.
+  - **Public / Keyless submission (ready today)**: No authentication required for `search_capsules`, `preview_capsule`, `check_capsule_rows`, `request_capsule`, `report_capsule_outcome`, and `buy_capsule` (without a prepaid credits key, returns a Stripe Checkout link and a person completes payment; with a prepaid credits key, deducts the capsule price from that balance immediately and returns a download link). Free sample packs include a direct `sample_url`.
   - **Optional future upgrade**: OAuth 2.1 + PKCE if you later want Claude web users to connect their paid account keys directly for in-chat `download_capsule` (see `../../PROPOSALS/server-changes-for-platforms.md`).
 - **One-Liner / Tagline** *(max 200 chars)*:
   `Verified reference data packs (.zip of CSV, JSON, Markdown) for AI agents—pricing tables, specs, regulations, and benchmarks refreshed on a schedule.` *(149 chars)*
@@ -33,7 +33,7 @@ Connect Noland Context Capsules to Claude to:
 - **Search 60+ structured reference packs** (including free sample packs like the LLM and GPU Published Price Reference and Browser Support Decisions).
 - **Preview manifests and sample rows** before downloading—every pack reports exact `VERIFIED`, `PARTIAL`, and `UNVERIFIED` row counts, `verified_at` dates, `valid_until` expiry windows, and SHA-256 checksums.
 - **Validate rows against your own evidence rules** (`check_capsule_rows`) on capsule-standard-1.1 packs.
-- **Start one-time purchases via Stripe Checkout** (`buy_capsule`)—a human always completes payment on Stripe, with no recurring SaaS subscription required.
+- **Start one-time purchases** (`buy_capsule`)—without a prepaid credits key, returns a Stripe Checkout URL and a person completes payment; with a prepaid credits key, the capsule price is deducted from that balance immediately and a download link is returned, with no recurring SaaS subscription required.
 - **Request new reference data packs** (`request_capsule`) when the catalog does not yet cover a topic you need.
 
 All capsule data is licensed under **Noland-Commercial-Use-1.0** (redistribution of the data is not allowed). Capsules are dated reference data compiled from public sources and are not legal, tax, or compliance advice.
