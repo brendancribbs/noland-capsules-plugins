@@ -16,7 +16,7 @@
   - **Public / No Auth (ready today)**: No authentication required for `search_capsules`, `preview_capsule`, free `check_traps` pack, `preflight_project`, `check_capsule_rows`, `request_capsule`, `report_hallucination`, `report_capsule_outcome`, and `buy_capsule` (returns a Stripe Checkout link; a person always completes payment). Free sample packs include a direct `sample_url`.
   - **Optional future upgrade**: OAuth 2.1 + PKCE if you later want Claude web users to link paid `ncc_`/`ncp_` keys via OAuth.
 - **One-Liner / Tagline** *(max 200 chars)*:
-  `Pre-coding SDK/API trap checks (check_traps) and 65+ verified reference data packs (.zip of CSV, JSON, Markdown) for AI agents—refreshed on a schedule.` *(151 chars)*
+  `Pre-coding SDK/API trap checks (check_traps) and 209 verified reference data packs (.zip of CSV, JSON, Markdown) for AI agents—refreshed on a schedule.` *(151 chars)*
 - **Categories** *(select 1–5)*: `Developer Tools`, `Data & Analytics`, `Research`, `Productivity`
 - **Documentation URL**: `https://capsules.nolandsoftwarellc.com/guide`
 - **Privacy Policy URL**: `https://capsules.nolandsoftwarellc.com/privacy` *(verified live, HTTP 200)*
@@ -27,11 +27,11 @@
 
 ## Description *(max 2,000 chars)*
 
-Noland Context Capsules provides pre-coding SDK/API trap checks (`check_traps`) and 65+ dated, source-checked reference datasets packaged as checksummed `.zip` archives of CSV, JSON, and Markdown files—covering published cloud GPU and AI model rates, rate limits, technical specifications, compliance schedules, tax/VAT thresholds, browser compatibility baselines, and test fixtures.
+Noland Context Capsules provides pre-coding SDK/API trap checks (`check_traps`) and 209 dated, source-checked reference datasets packaged as checksummed `.zip` archives of CSV, JSON, and Markdown files—covering published cloud GPU and AI model rates, rate limits, technical specifications, compliance schedules, tax/VAT thresholds, browser compatibility baselines, and test fixtures.
 
 Connect Noland Context Capsules to Claude to:
 - **Catch SDK and API traps before coding** (`check_traps`)—spot removed endpoints, breaking defaults, and deprecated parameters with exact replacements and error signatures (the Anthropic API migration trap pack is free for everyone).
-- **Search 65+ structured reference packs** (`search_capsules`)—including free sample packs such as the LLM and GPU Published Price Reference and Browser Support Decisions.
+- **Search 209 structured reference packs** (`search_capsules`)—including free sample packs such as the LLM and GPU Published Price Reference and Browser Support Decisions.
 - **Preview manifests and sample rows** (`preview_capsule`)—inspect exact `VERIFIED`, `PARTIAL`, and `UNVERIFIED` row counts, `verified_at` dates, `valid_until` expiry windows, file schemas, and SHA-256 checksums.
 - **Validate rows against evidence rules** (`check_capsule_rows`) on capsule-standard-1.1 packs.
 - **Start one-time purchases via Stripe Checkout** (`buy_capsule`)—a human always completes payment on Stripe, with no recurring subscription required unless you choose All Access.
