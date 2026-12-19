@@ -1,8 +1,8 @@
 {
   "name": "noland-context-capsules",
   "displayName": "Noland Context Capsules",
-  "version": "2.0.0",
-  "description": "Check integration wiring and SDK upgrades, verify completed code and look up API pricing, limits and quotas.",
+  "version": "1.1.0",
+  "description": "Run pre-coding SDK/API trap checks (check_traps) and search, preview, and verify dated reference data packs (.zip of CSV, JSON, and Markdown files) from Noland Context Capsules over MCP.",
   "author": {
     "name": "Noland Software LLC",
     "url": "https://capsules.nolandsoftwarellc.com"
@@ -11,6 +11,8 @@
   "repository": "https://github.com/brendancribbs/noland-capsules-plugins",
   "license": "MIT",
   "keywords": [
+    "mcp",
+    "trap-checks",
     "reference-data",
     "datasets",
     "pricing",
