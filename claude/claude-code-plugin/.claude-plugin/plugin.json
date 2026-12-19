@@ -8,6 +8,7 @@
     "url": "https://capsules.nolandsoftwarellc.com"
   },
   "homepage": "https://capsules.nolandsoftwarellc.com",
+  "privacyPolicyUrl": "https://capsules.nolandsoftwarellc.com/privacy",
   "repository": "https://github.com/brendancribbs/noland-capsules-plugins",
   "license": "MIT",
   "keywords": [

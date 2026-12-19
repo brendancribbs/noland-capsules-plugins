@@ -48,12 +48,13 @@ test('receipt suppresses empty runs and counts only evidence',()=>{
   assert.equal(receipt({...data,trivial:true}),'')
   assert.equal(receipt({...data,requested:false}),'')
 })
-test('both packages include the same three skills, wizard, formatter and coverage',()=>{
+test('both packages include the same three skills and coverage; claude plugin is directory-compliant without scripts',()=>{
   const root=new URL('../',import.meta.url)
   const read=file=>fs.readFileSync(new URL(file,root),'utf8').replaceAll('\r','')
   const names=['lookup-verified-pricing-and-limits','preflight-stack-integrations','verify-integration-code']
-  for(const [base,manifest] of [['codex/plugin','.codex-plugin/plugin.json'],['claude/claude-code-plugin','.claude-plugin/plugin.json']]){
-    assert.equal(JSON.parse(read(base+'/'+manifest)).version,'2.0.0')
+  for(const [base,manifest,hasScripts] of [['codex/plugin','.codex-plugin/plugin.json',true],['claude/claude-code-plugin','.claude-plugin/plugin.json',false]]){
+    const parsed=JSON.parse(read(base+'/'+manifest))
+    assert.equal(parsed.version,'2.0.0')
     const skills=fs.readdirSync(new URL(base+'/skills/',root)).filter(n=>fs.existsSync(new URL(base+'/skills/'+n+'/SKILL.md',root)))
     assert.deepEqual(skills.sort(),names)
     for(const n of names){
@@ -62,9 +63,19 @@ test('both packages include the same three skills, wizard, formatter and coverag
       assert.ok(content.includes('name: '+n+'\n'))
       assert.equal(content,read('codex/plugin/'+file))
     }
-    for(const name of ['onboard','receipt']){
-      const file='scripts/'+name+'.mjs'
-      assert.equal(read(base+'/'+file),read(file))
+    if(hasScripts){
+      for(const name of ['onboard','receipt']){
+        const file='scripts/'+name+'.mjs'
+        assert.equal(read(base+'/'+file),read(file))
+      }
+    }else{
+      assert.equal(fs.existsSync(new URL(base+'/scripts',root)),false)
+      assert.equal(parsed.privacyPolicyUrl,'https://capsules.nolandsoftwarellc.com/privacy')
+      const iconPath=new URL(base+'/.claude-plugin/icon.png',root)
+      assert.equal(fs.existsSync(iconPath),true)
+      const iconBuf=fs.readFileSync(iconPath)
+      assert.ok(iconBuf.length>0 && iconBuf.length<2*1024*1024)
+      assert.deepEqual([...iconBuf.subarray(0,8)],[0x89,0x50,0x4e,0x47,0x0d,0x0a,0x1a,0x0a])
     }
     assert.equal(new Set(read(base+'/wiring-index.md').match(/^[-] wire-[a-z0-9-]+/gm)).size,42)
   }
