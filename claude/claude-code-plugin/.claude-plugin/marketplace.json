@@ -1,7 +1,7 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "noland-software-plugins",
-  "description": "Official plugins from Noland Software LLC for pre-coding SDK trap checks and verified reference data packs.",
+  "description": "Official plugins from Noland Software LLC for verified reference data packs.",
   "owner": {
     "name": "Noland Software LLC",
     "url": "https://capsules.nolandsoftwarellc.com"
@@ -9,7 +9,7 @@
   "plugins": [
     {
       "name": "noland-context-capsules",
-      "description": "Pre-coding SDK/API trap checks (check_traps) and 65+ verified reference data packs (.zip of CSV, JSON, and Markdown files) for AI coding agents.",
+      "description": "Check integration wiring and SDK upgrades, verify completed code and look up API pricing, limits and quotas.",
       "source": "./"
     }
   ]
